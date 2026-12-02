@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
-const file = process.env.DB_PATH || resolve('data/library.sqlite');
+const file = process.env.DB_PATH || resolve('data/library-classics.sqlite');
 if (file !== ':memory:') mkdirSync(dirname(file), { recursive:true });
 export const db = new DatabaseSync(file);
 db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
